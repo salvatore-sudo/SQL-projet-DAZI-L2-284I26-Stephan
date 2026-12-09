@@ -1,0 +1,84 @@
+DROP DATABASE IF EXISTS magasin_db;
+CREATE DATABASE magasin_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE magasin_db;
+
+CREATE TABLE client (
+    id_cl INT NOT NULL,
+    nom VARCHAR(80) NOT NULL,
+    adresse VARCHAR(100),
+    code_post CHAR(3),
+    ville VARCHAR(50),
+    tel VARCHAR(15),
+    CONSTRAINT pk_client PRIMARY KEY (id_cl)
+);
+
+CREATE TABLE article (
+    id_art INT NOT NULL,
+    designation VARCHAR(60) NOT NULL,
+    prix_unit DECIMAL(10,2) NOT NULL,
+    qte_stock INT NOT NULL,
+    CONSTRAINT pk_article PRIMARY KEY (id_art)
+);
+
+CREATE TABLE vendeur (
+    id_vend INT NOT NULL,
+    nom_vend VARCHAR(80) NOT NULL,
+    quantite INT NOT NULL,
+    salaire INT NOT NULL,
+    CONSTRAINT pk_vendeur PRIMARY KEY (id_vend)
+);
+
+CREATE TABLE commande (
+    n_cde INT NOT NULL,
+    id_cl INT NOT NULL,
+    id_vend INT NOT NULL,
+    date_cde DATE NOT NULL,
+    CONSTRAINT pk_commande PRIMARY KEY (n_cde),
+    CONSTRAINT fk_commande_client FOREIGN KEY (id_cl) REFERENCES client (id_cl),
+    CONSTRAINT fk_commande_vendeur FOREIGN KEY (id_vend) REFERENCES vendeur (id_vend)
+);
+
+CREATE TABLE ligne_cde (
+    n_cde INT NOT NULL,
+    n_ligne INT NOT NULL,
+    id_art INT NOT NULL,
+    qte_cde INT NOT NULL,
+    CONSTRAINT pk_ligne_cde PRIMARY KEY (n_cde),
+    CONSTRAINT fk_ligne_cde_commande FOREIGN KEY (n_cde) REFERENCES commande (n_cde),
+    CONSTRAINT fk_ligne_cde_article FOREIGN KEY (id_art) REFERENCES article (id_art)
+);
+
+DESCRIBE client;
+
+DESCRIBE article;
+
+DESCRIBE vendeur;
+
+DESCRIBE commande;
+
+DESCRIBE ligne_cde;
+
+INSERT INTO client (id_cl, nom, adresse, code_post, ville, tel) VALUES
+(1, 'Raveloson Prisca', 'Lot 52 Ambalamanasy', '110', 'Antsirabe', '038 19 298 99'),
+(2, 'Rakotomavo Zoarinivo', 'Lot 88 Fenomanana', '501', 'Toamasina', '034 52 551 19'),
+(3, 'Rabeony Bodo', 'Lot 21 Marovato', '401', 'Mahajanga', '032 57 582 71'),
+(4, 'Rakotomandimby Koloina', 'Lot 122 Fenomanana', '601', 'Toliara', '032 75 979 91'),
+(5, 'Rakotoarivelo Willy', 'Lot 4 Tsarasaotra', '101', 'Antananarivo', '038 26 234 20'),
+(6, 'Razafimbelo Anja', 'Lot 147 Ankofafa', '401', 'Mahajanga', '032 95 123 23'),
+(7, 'Ratsifandrihamanana Sahondra', 'Lot 75 Fenomanana', '101', 'Antananarivo', '034 48 575 39'),
+(8, 'Razanamahefa Jaona', 'Lot 17 Ambalamanasy', '101', 'Antananarivo', '034 45 491 50'),
+(9, 'Ramanantsoa Aro', 'Lot 2 Ambanidia', '601', 'Toliara', '034 35 912 21'),
+(10, 'Andrianjafimanana Willy', 'Lot 76 Ankofafa', '101', 'Antananarivo', '033 10 862 75'),
+(11, 'Andrianaivo Lalaina', 'Lot 40 Ambohimandroso', '301', 'Fianarantsoa', '034 92 472 85'),
+(12, 'Razafitsiarovana Hanta', 'Lot 85 Fenomanana', '401', 'Mahajanga', '033 46 166 77'),
+(13, 'Ravoavy Chantal', 'Lot 51 Ambodirano', '101', 'Antananarivo', '038 83 317 65'),
+(14, 'Randrianampy Clarisse', 'Lot 80 Sabotsy', '110', 'Antsirabe', '034 95 141 85'),
+(15, 'Rafaralahy Olivia', 'Lot 74 Ambalamanasy', '501', 'Toamasina', '032 65 748 23'),
+(16, 'Ramiandrasoa Hanta', 'Lot 2 Anosibe', '110', 'Antsirabe', '038 46 479 48'),
+(17, 'Randriamampionona Bienvenue', 'Lot 149 Ambodirano', '110', 'Antsirabe', '038 87 600 22'),
+(18, 'Rasoavololona Yannick', 'Lot 137 Tsarasaotra', '110', 'Antsirabe', '034 58 261 34'),
+(19, 'Ramaholimihaso Valisoa', 'Lot 70 Tsarasaotra', '101', 'Antananarivo', '032 87 932 24'),
+(20, 'Rahaingosoa Iarivo', 'Lot 106 Ambanidia', '601', 'Toliara', '033 81 506 18'),
+(21, 'Rasamoelina Diamondra', 'Lot 64 Mandrosoa', '601', 'Toliara', '032 76 557 97'),
+(22, 'Rakotondrainibe Chantal', 'Lot 115 Fenomanana', '501', 'Toamasina', '032 93 411 64'),
+(23, 'Ralaivao Yannick', 'Lot 78 Sabotsy', '301', 'Fianarantsoa', '038 37 166 15'),
