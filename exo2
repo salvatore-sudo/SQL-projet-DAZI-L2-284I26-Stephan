@@ -1,0 +1,228 @@
+DROP DATABASE IF EXISTS commerce_db;
+CREATE DATABASE commerce_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE commerce_db;
+
+CREATE TABLE fournisseur (
+    n_four INT NOT NULL,
+    nom_four VARCHAR(80) NOT NULL,
+    adresse_four VARCHAR(120),
+    CONSTRAINT pk_fournisseur PRIMARY KEY (n_four)
+);
+
+CREATE TABLE client (
+    n_cl INT NOT NULL,
+    nom_cl VARCHAR(80) NOT NULL,
+    adresse_cl VARCHAR(120),
+    CONSTRAINT pk_client PRIMARY KEY (n_cl)
+);
+
+CREATE TABLE article (
+    n_art INT NOT NULL,
+    nom_art VARCHAR(60) NOT NULL,
+    prix_achat_art DECIMAL(10,2) NOT NULL,
+    prix_vente_art DECIMAL(10,2) NOT NULL,
+    poids_art DECIMAL(6,2),
+    coul_art VARCHAR(20),
+    CONSTRAINT pk_article PRIMARY KEY (n_art)
+);
+
+CREATE TABLE commande (
+    n_cde INT NOT NULL,
+    n_cl INT NOT NULL,
+    date_cde DATE NOT NULL,
+    n_four INT NOT NULL,
+    CONSTRAINT pk_commande PRIMARY KEY (n_cde),
+    CONSTRAINT fk_commande_client FOREIGN KEY (n_cl) REFERENCES client (n_cl),
+    CONSTRAINT fk_commande_fournisseur FOREIGN KEY (n_four) REFERENCES fournisseur (n_four)
+);
+
+CREATE TABLE ligne_cde (
+    n_cde INT NOT NULL,
+    n_ligne INT NOT NULL,
+    n_art INT NOT NULL,
+    qte_cde INT NOT NULL,
+    CONSTRAINT pk_ligne_cde PRIMARY KEY (n_cde),
+    CONSTRAINT fk_ligne_cde_commande FOREIGN KEY (n_cde) REFERENCES commande (n_cde),
+    CONSTRAINT fk_ligne_cde_article FOREIGN KEY (n_art) REFERENCES article (n_art)
+);
+
+DESCRIBE fournisseur;
+
+DESCRIBE client;
+
+DESCRIBE article;
+
+DESCRIBE commande;
+
+DESCRIBE ligne_cde;
+
+INSERT INTO fournisseur (n_four, nom_four, adresse_four) VALUES
+(1, 'Tanjona Services', '3 Lalana Andrianampoinimerina, Antsirabe'),
+(2, 'Lova Distribution', '40 Lalana Andrianampoinimerina, Toamasina'),
+(3, 'Rano Distribution', '9 Lalana Andrianampoinimerina, Toamasina'),
+(4, 'Vatolahy Services', '82 Avenue du 26 Juin, Antananarivo'),
+(5, 'Harena Négoce', '54 Avenue du 26 Juin, Fianarantsoa'),
+(6, 'Rano Négoce', '63 Rue Rabary, Fianarantsoa'),
+(7, 'Maharavo Approvisionnement', '81 Lalana Rakotovao, Mahajanga'),
+(8, 'Tanjona Approvisionnement', '67 Lalana Rakotovao, Antsirabe'),
+(9, 'Hazo Export-Import', '75 Rue Rabary, Toamasina'),
+(10, 'Vola Services', '2 Rue Rasamimanana, Fianarantsoa'),
+(11, 'Harena Distribution', '48 Rue Rabary, Mahajanga'),
+(12, 'Harena Commerce Général', '82 Lalana Rakotovao, Antananarivo'),
+(13, 'Vola Approvisionnement', '50 Lalana Rakotovao, Toamasina'),
+(14, 'Rano Export-Import', '72 Lalana Rakotovao, Antsirabe'),
+(15, 'Vatolahy Négoce', '86 Avenue du 26 Juin, Toamasina'),
+(16, 'Fanilo Négoce', '48 Avenue du 26 Juin, Antananarivo'),
+(17, 'Lova Approvisionnement', '32 Lalana Andrianampoinimerina, Antsirabe'),
+(18, 'Tsiky Export-Import', '18 Lalana Andrianampoinimerina, Antsirabe'),
+(19, 'Hazo Services', '67 Lalana Rakotovao, Fianarantsoa'),
+(20, 'Tsiky Approvisionnement', '19 Avenue du 26 Juin, Toliara'),
+(21, 'Maharavo Négoce', '48 Rue Rabary, Toamasina'),
+(22, 'Lova Négoce', '88 Avenue du 26 Juin, Fianarantsoa'),
+(23, 'Tsiky Distribution', '5 Rue Rabary, Antsirabe'),
+(24, 'Tanjona Distribution', '17 Avenue du 26 Juin, Mahajanga'),
+(25, 'Fanilo Commerce Général', '72 Rue Rasamimanana, Toamasina');
+
+INSERT INTO client (n_cl, nom_cl, adresse_cl) VALUES
+(1, 'Ramaholimihaso Manitra', 'Lot 45 Mandrosoa, Fianarantsoa'),
+(2, 'Randrianantenaina Willy', 'Lot 31 Marovato, Fianarantsoa'),
+(3, 'Rakotondrainibe Diamondra', 'Lot 59 Andohatapenaka, Fianarantsoa'),
+(4, 'Andrianjafimanana Olivia', 'Lot 122 Ampitatafika, Fianarantsoa'),
+(5, 'Razanamahefa Nandrianina', 'Lot 123 Mandrosoa, Fianarantsoa'),
+(6, 'Andrianaivo Koloina', 'Lot 77 Ankofafa, Fianarantsoa'),
+(7, 'Razafitsiarovana Bodo', 'Lot 60 Sabotsy, Fianarantsoa'),
+(8, 'Ralaivao Sahondra', 'Lot 65 Anosibe, Fianarantsoa'),
+(9, 'Rakotoarivelo Bienvenue', 'Lot 106 Antaninarenina, Fianarantsoa'),
+(10, 'Rafaralahy Clarisse', 'Lot 102 Antaninarenina, Fianarantsoa'),
+(11, 'Rakotomavo Diamondra', 'Lot 43 Ambohimandroso, Fianarantsoa'),
+(12, 'Rasamoelina Aro', 'Lot 43 Ambodirano, Fianarantsoa'),
+(13, 'Randrianampy Nandrianina', 'Lot 111 Marovato, Fianarantsoa'),
+(14, 'Rasolonirina Gina', 'Lot 27 Sabotsy, Fianarantsoa'),
+(15, 'Rabeony Iarivo', 'Lot 68 Ambanidia, Fianarantsoa'),
+(16, 'Raveloson Willy', 'Lot 42 Sabotsy, Fianarantsoa'),
+(17, 'Ratsifandrihamanana Ulrich', 'Lot 148 Ambodirano, Fianarantsoa'),
+(18, 'Razafimbelo Olivia', 'Lot 46 Ampitatafika, Fianarantsoa'),
+(19, 'Ramiandrasoa Valisoa', 'Lot 100 Ampitatafika, Fianarantsoa'),
+(20, 'Ramanantsoa Jaona', 'Lot 128 Sabotsy, Fianarantsoa'),
+(21, 'Rahaingosoa Dina', 'Lot 59 Ampitatafika, Fianarantsoa'),
+(22, 'Randriamampionona Chantal', 'Lot 116 Sabotsy, Fianarantsoa'),
+(23, 'Rakotomandimby Gina', 'Lot 34 Fenomanana, Fianarantsoa'),
+(24, 'Rasoavololona Sahondra', 'Lot 70 Anosibe, Fianarantsoa'),
+(25, 'Ravoavy Lalaina', 'Lot 145 Tsarasaotra, Fianarantsoa');
+
+INSERT INTO article (n_art, nom_art, prix_achat_art, prix_vente_art, poids_art, coul_art) VALUES
+(1, 'Marmite en fonte', 33700, 45100, 4.5, 'blanc'),
+(2, 'Louche', 2700, 3400, 0.3, 'orange'),
+(3, 'Assiette émaillée', 2400, 3000, 0.25, 'noir'),
+(4, 'Gobelet', 1400, 1900, 0.15, 'rouge'),
+(5, 'Balai', 3600, 4700, 0.6, 'noir'),
+(6, 'Pelle', 11700, 15400, 1.2, 'orange'),
+(7, 'Râteau', 15200, 18800, 1.0, 'gris'),
+(8, 'Machette', 8800, 12200, 0.6, 'marron'),
+(9, 'Brouette', 86500, 109600, 12, 'blanc'),
+(10, 'Arrosoir', 17000, 21100, 1.5, 'vert'),
+(11, 'Lanterne', 10800, 15000, 0.9, 'orange'),
+(12, 'Moustiquaire', 24000, 32600, 0.8, 'jaune'),
+(13, 'Casserole', 15700, 19500, 0.9, 'vert'),
+(14, 'Plateau', 6500, 8300, 0.5, 'rouge'),
+(15, 'Panier', 7700, 10300, 0.6, 'marron'),
+(16, 'Sac de riz vide', 1000, 1300, 0.1, 'noir'),
+(17, 'Cadenas', 5900, 7100, 0.2, 'jaune'),
+(18, 'Clé à molette', 16600, 21600, 0.7, 'blanc'),
+(19, 'Marteau', 11900, 16600, 0.6, 'jaune'),
+(20, 'Tournevis', 4900, 6500, 0.2, 'vert'),
+(21, 'Scie', 12600, 15200, 0.8, 'vert'),
+(22, 'Piles (lot de 4)', 6100, 8000, 0.15, 'vert'),
+(23, 'Ampoule LED', 4800, 6300, 0.1, 'marron'),
+(24, 'Rallonge électrique', 8900, 10800, 0.5, 'noir'),
+(25, 'Prise multiple', 8000, 10100, 0.3, 'rouge');
+
+INSERT INTO commande (n_cde, n_cl, date_cde, n_four) VALUES
+(1, 6, '2026-09-08', 19),
+(2, 2, '2026-09-30', 16),
+(3, 3, '2026-06-15', 13),
+(4, 18, '2026-08-09', 6),
+(5, 3, '2026-11-16', 10),
+(6, 17, '2026-11-08', 19),
+(7, 14, '2026-06-01', 23),
+(8, 16, '2026-02-13', 12),
+(9, 19, '2026-05-24', 21),
+(10, 5, '2026-10-12', 13),
+(11, 13, '2026-07-13', 3),
+(12, 9, '2026-11-07', 15),
+(13, 3, '2026-07-18', 13),
+(14, 11, '2026-04-04', 4),
+(15, 12, '2026-08-02', 18),
+(16, 20, '2026-08-14', 7),
+(17, 24, '2026-06-06', 2),
+(18, 16, '2026-10-07', 1),
+(19, 1, '2026-08-23', 4),
+(20, 17, '2026-08-31', 11),
+(21, 25, '2026-08-09', 13),
+(22, 24, '2026-09-20', 18),
+(23, 17, '2026-09-23', 1),
+(24, 11, '2026-05-03', 3),
+(25, 17, '2026-07-26', 16);
+
+INSERT INTO ligne_cde (n_cde, n_ligne, n_art, qte_cde) VALUES
+(1, 3, 7, 30),
+(2, 1, 21, 30),
+(3, 2, 1, 12),
+(4, 1, 10, 43),
+(5, 1, 9, 35),
+(6, 1, 15, 4),
+(7, 1, 9, 44),
+(8, 3, 5, 4),
+(9, 1, 24, 23),
+(10, 1, 4, 9),
+(11, 1, 11, 29),
+(12, 1, 3, 6),
+(13, 1, 18, 43),
+(14, 2, 15, 4),
+(15, 2, 22, 4),
+(16, 1, 6, 21),
+(17, 3, 2, 2),
+(18, 1, 11, 46),
+(19, 1, 12, 23),
+(20, 1, 6, 14),
+(21, 3, 18, 20),
+(22, 1, 16, 20),
+(23, 3, 7, 48),
+(24, 1, 21, 37),
+(25, 1, 3, 32);
+
+SELECT * FROM fournisseur;
+
+SELECT * FROM client;
+
+SELECT * FROM article;
+
+SELECT * FROM commande;
+
+SELECT * FROM ligne_cde;
+
+SELECT nom_four, adresse_four FROM fournisseur;
+
+SELECT nom_cl, adresse_cl FROM client;
+
+SELECT nom_art, prix_achat_art FROM article;
+
+SELECT n_cde, n_cl, n_four FROM commande;
+
+SELECT n_cde, n_ligne, n_art FROM ligne_cde;
+
+ALTER TABLE fournisseur MODIFY COLUMN nom_four VARCHAR(100) NOT NULL;
+ALTER TABLE client ADD COLUMN ville_cl VARCHAR(50) NULL;
+ALTER TABLE article ADD COLUMN stock_art INT NOT NULL DEFAULT 0;
+ALTER TABLE commande ADD COLUMN mode_livraison VARCHAR(20) NULL;
+ALTER TABLE ligne_cde MODIFY COLUMN qte_cde SMALLINT NOT NULL;
+
+DESCRIBE fournisseur;
+
+DESCRIBE client;
+
+DESCRIBE article;
+
+DESCRIBE commande;
+
+DESCRIBE ligne_cde;
