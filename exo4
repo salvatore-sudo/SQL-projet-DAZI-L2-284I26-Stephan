@@ -1,0 +1,272 @@
+DROP DATABASE IF EXISTS chemin_fer_db;
+CREATE DATABASE chemin_fer_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE chemin_fer_db;
+
+CREATE TABLE wagon (
+    n_wagon INT NOT NULL,
+    type_wagon VARCHAR(20) NOT NULL,
+    poids_vide DECIMAL(5,2) NOT NULL,
+    capacite DECIMAL(5,2) NOT NULL,
+    etat VARCHAR(20) NOT NULL,
+    gare VARCHAR(40) NOT NULL,
+    CONSTRAINT pk_wagon PRIMARY KEY (n_wagon)
+);
+
+CREATE TABLE train (
+    n_train INT NOT NULL,
+    n_wagon INT NOT NULL,
+    CONSTRAINT pk_train PRIMARY KEY (n_train),
+    CONSTRAINT fk_train_wagon FOREIGN KEY (n_wagon) REFERENCES wagon (n_wagon)
+);
+
+CREATE TABLE trafic (
+    n_train INT NOT NULL,
+    n_ligne INT NOT NULL,
+    jour VARCHAR(10) NOT NULL,
+    CONSTRAINT pk_trafic PRIMARY KEY (n_train),
+    CONSTRAINT fk_trafic_train FOREIGN KEY (n_train) REFERENCES train (n_train)
+);
+
+CREATE TABLE transport (
+    client VARCHAR(60) NOT NULL,
+    gare_origine VARCHAR(40) NOT NULL,
+    gare_destination VARCHAR(40) NOT NULL,
+    n_wagon INT NOT NULL,
+    type_marchandise VARCHAR(30) NOT NULL,
+    poids_marchandise DECIMAL(6,2) NOT NULL,
+    date_chargement DATE NOT NULL,
+    CONSTRAINT pk_transport PRIMARY KEY (n_wagon),
+    CONSTRAINT fk_transport_wagon FOREIGN KEY (n_wagon) REFERENCES wagon (n_wagon)
+);
+
+CREATE TABLE ligne (
+    n_ligne INT NOT NULL,
+    rang INT NOT NULL,
+    gare VARCHAR(40) NOT NULL,
+    CONSTRAINT pk_ligne PRIMARY KEY (gare)
+);
+
+CREATE TABLE reseau (
+    gare_origine VARCHAR(40) NOT NULL,
+    gare_destination VARCHAR(40) NOT NULL,
+    gare_suivante VARCHAR(40) NOT NULL,
+    n_ligne INT NOT NULL,
+    CONSTRAINT pk_reseau PRIMARY KEY (gare_origine)
+);
+
+DESCRIBE wagon;
+
+DESCRIBE train;
+
+DESCRIBE trafic;
+
+DESCRIBE transport;
+
+DESCRIBE ligne;
+
+DESCRIBE reseau;
+
+INSERT INTO wagon (n_wagon, type_wagon, poids_vide, capacite, etat, gare) VALUES
+(1, 'plat', 18.63, 30.0, 'bon', 'Ambohimasina'),
+(2, 'tombereau', 24.14, 50.0, 'en révision', 'Ivato'),
+(3, 'tombereau', 20.5, 25.0, 'en révision', 'Ambanja'),
+(4, 'couvert', 14.7, 40.0, 'à réparer', 'Ankadilalana'),
+(5, 'citerne', 15.77, 25.0, 'à réparer', 'Ambositra Gare'),
+(6, 'plat', 21.91, 20.0, 'à réparer', 'Ambilobe Gare'),
+(7, 'tombereau', 12.26, 50.0, 'en révision', 'Tsaratanana'),
+(8, 'tombereau', 15.72, 40.0, 'en révision', 'Malaimbandy'),
+(9, 'couvert', 14.0, 30.0, 'à réparer', 'Talatamaty'),
+(10, 'tombereau', 24.5, 20.0, 'en révision', 'Ambohimangakely'),
+(11, 'plat', 17.94, 20.0, 'en révision', 'Ankify'),
+(12, 'couvert', 20.86, 25.0, 'en révision', 'Fandriana'),
+(13, 'couvert', 22.09, 30.0, 'bon', 'Tsaratanana'),
+(14, 'couvert', 21.35, 60.0, 'moyen', 'Ambohimangakely'),
+(15, 'citerne', 18.56, 60.0, 'à réparer', 'Ankadilalana'),
+(16, 'frigorifique', 17.84, 40.0, 'bon', 'Ivato'),
+(17, 'tombereau', 13.01, 30.0, 'bon', 'Ambilobe Gare'),
+(18, 'plat', 21.82, 50.0, 'en révision', 'Morondava'),
+(19, 'plat', 21.47, 20.0, 'bon', 'Maevatanana'),
+(20, 'tombereau', 22.76, 30.0, 'bon', 'Ivato'),
+(21, 'citerne', 20.57, 25.0, 'bon', 'Ankadilalana'),
+(22, 'citerne', 24.39, 50.0, 'à réparer', 'Ambositra Gare'),
+(23, 'frigorifique', 20.45, 20.0, 'à réparer', 'Ivato'),
+(24, 'frigorifique', 12.89, 60.0, 'à réparer', 'Maevatanana'),
+(25, 'frigorifique', 23.37, 60.0, 'en révision', 'Ambatofinandrahana');
+
+INSERT INTO train (n_train, n_wagon) VALUES
+(1, 25),
+(2, 24),
+(3, 16),
+(4, 4),
+(5, 23),
+(6, 14),
+(7, 11),
+(8, 8),
+(9, 1),
+(10, 22),
+(11, 13),
+(12, 7),
+(13, 20),
+(14, 3),
+(15, 21),
+(16, 18),
+(17, 2),
+(18, 12),
+(19, 17),
+(20, 10),
+(21, 5),
+(22, 9),
+(23, 15),
+(24, 19),
+(25, 6);
+
+INSERT INTO trafic (n_train, n_ligne, jour) VALUES
+(1, 5, 'Jeudi'),
+(2, 2, 'Mardi'),
+(3, 4, 'Samedi'),
+(4, 3, 'Mercredi'),
+(5, 3, 'Mardi'),
+(6, 3, 'Vendredi'),
+(7, 4, 'Mercredi'),
+(8, 2, 'Mercredi'),
+(9, 2, 'Mardi'),
+(10, 4, 'Lundi'),
+(11, 3, 'Vendredi'),
+(12, 5, 'Dimanche'),
+(13, 1, 'Vendredi'),
+(14, 3, 'Lundi'),
+(15, 1, 'Dimanche'),
+(16, 3, 'Jeudi'),
+(17, 5, 'Dimanche'),
+(18, 3, 'Vendredi'),
+(19, 1, 'Jeudi'),
+(20, 1, 'Mercredi'),
+(21, 2, 'Jeudi'),
+(22, 2, 'Vendredi'),
+(23, 2, 'Mardi'),
+(24, 5, 'Dimanche'),
+(25, 5, 'Mardi');
+
+INSERT INTO transport (client, gare_origine, gare_destination, n_wagon, type_marchandise, poids_marchandise, date_chargement) VALUES
+('Sucrerie Namakia', 'Tsaratanana', 'Talatamaty', 15, 'riz', 25.46, '2026-08-15'),
+('Tiko', 'Talatamaty', 'Belo Tsiribihina', 7, 'manganèse', 24.81, '2026-10-11'),
+('Tiko', 'Belo Tsiribihina', 'Fandriana', 12, 'manganèse', 17.67, '2026-10-11'),
+('Savonnerie Tropical', 'Belo Tsiribihina', 'Marovoay', 19, 'coton', 17.11, '2026-08-16'),
+('Tiko', 'Ambohitrimanjaka', 'Ambositra Gare', 18, 'savon', 31.09, '2026-03-31'),
+('Vanille Ankijabe', 'Marovoay', 'Morondava', 3, 'savon', 14.21, '2026-11-25'),
+('Cotona', 'Ambatofinandrahana', 'Ambohimangakely', 13, 'farine', 27.19, '2026-08-05'),
+('Tiko', 'Marovoay', 'Ankadilalana', 23, 'riz', 17.96, '2026-03-09'),
+('Vanille Ankijabe', 'Ankify', 'Ambatofinandrahana', 9, 'savon', 17.26, '2026-09-18'),
+('Scama', 'Ivato', 'Mahabo', 22, 'sisal', 21.03, '2026-04-16'),
+('Vanille Ankijabe', 'Ambondrona', 'Ankify', 11, 'coton', 16.91, '2026-04-25'),
+('Galana', 'Ivato', 'Fandriana', 24, 'riz', 39.38, '2026-02-05'),
+('Tiko', 'Belo Tsiribihina', 'Ambohimasina', 6, 'sisal', 16.23, '2026-04-12'),
+('Savonnerie Tropical', 'Tsaratanana', 'Nosy Be Port', 4, 'sucre', 36.94, '2026-06-30'),
+('Cotona', 'Mahabo', 'Ambohitrimanjaka', 20, 'manganèse', 23.08, '2026-02-28'),
+('Vanille Ankijabe', 'Maevatanana', 'Miandrivazo', 8, 'riz', 22.27, '2026-05-24'),
+('Scama', 'Alakamisy Itenina', 'Ambato Boeny', 2, 'chaux', 28.85, '2026-10-01'),
+('Kraomita', 'Mahabo', 'Ankadilalana', 14, 'bois', 55.26, '2026-11-02'),
+('Tiko', 'Fandriana', 'Ambato Boeny', 1, 'sisal', 19.74, '2026-07-01'),
+('Cotona', 'Ambatofinandrahana', 'Ambanja', 5, 'manganèse', 11.46, '2026-02-22'),
+('Cotona', 'Nosy Be Port', 'Ivato', 17, 'sucre', 17.65, '2026-07-29'),
+('Jovenna Fret', 'Miandrivazo', 'Maevatanana', 10, 'sucre', 13.72, '2026-05-23'),
+('Sodiaat', 'Ambondrona', 'Ambohimangakely', 21, 'farine', 11.06, '2026-03-26'),
+('Vanille Ankijabe', 'Ambatofinandrahana', 'Ambato Boeny', 25, 'riz', 29.8, '2026-08-11'),
+('Galana', 'Morondava', 'Ambondrona', 16, 'sisal', 22.84, '2026-07-08');
+
+INSERT INTO ligne (n_ligne, rang, gare) VALUES
+(1, 1, 'Ambohimangakely'),
+(1, 2, 'Ankadilalana'),
+(1, 3, 'Talatamaty'),
+(1, 4, 'Ivato'),
+(1, 5, 'Ambohitrimanjaka'),
+(2, 1, 'Ambatofinandrahana'),
+(2, 2, 'Fandriana'),
+(2, 3, 'Ambohimasina'),
+(2, 4, 'Ambositra Gare'),
+(2, 5, 'Alakamisy Itenina'),
+(3, 1, 'Ambanja'),
+(3, 2, 'Ambilobe Gare'),
+(3, 3, 'Nosy Be Port'),
+(3, 4, 'Ankify'),
+(3, 5, 'Ambondrona'),
+(4, 1, 'Mahajanga Port'),
+(4, 2, 'Marovoay'),
+(4, 3, 'Ambato Boeny'),
+(4, 4, 'Maevatanana'),
+(4, 5, 'Tsaratanana'),
+(5, 1, 'Morondava'),
+(5, 2, 'Mahabo'),
+(5, 3, 'Miandrivazo'),
+(5, 4, 'Malaimbandy'),
+(5, 5, 'Belo Tsiribihina');
+
+INSERT INTO reseau (gare_origine, gare_destination, gare_suivante, n_ligne) VALUES
+('Alakamisy Itenina', 'Ambatofinandrahana', 'Ambositra Gare', 2),
+('Malaimbandy', 'Belo Tsiribihina', 'Belo Tsiribihina', 5),
+('Ambanja', 'Ambondrona', 'Ambilobe Gare', 3),
+('Ambohimangakely', 'Ambohitrimanjaka', 'Ankadilalana', 1),
+('Ambondrona', 'Ambanja', 'Ankify', 3),
+('Ambohitrimanjaka', 'Ambohimangakely', 'Ivato', 1),
+('Ankadilalana', 'Ambohitrimanjaka', 'Talatamaty', 1),
+('Belo Tsiribihina', 'Morondava', 'Malaimbandy', 5),
+('Ambohimasina', 'Alakamisy Itenina', 'Ambositra Gare', 2),
+('Mahajanga Port', 'Tsaratanana', 'Marovoay', 4),
+('Talatamaty', 'Ambohitrimanjaka', 'Ivato', 1),
+('Ambato Boeny', 'Tsaratanana', 'Maevatanana', 4),
+('Marovoay', 'Tsaratanana', 'Ambato Boeny', 4),
+('Tsaratanana', 'Mahajanga Port', 'Maevatanana', 4),
+('Ankify', 'Ambondrona', 'Ambondrona', 3),
+('Fandriana', 'Alakamisy Itenina', 'Ambohimasina', 2),
+('Maevatanana', 'Tsaratanana', 'Tsaratanana', 4),
+('Nosy Be Port', 'Ambondrona', 'Ankify', 3),
+('Mahabo', 'Belo Tsiribihina', 'Miandrivazo', 5),
+('Ivato', 'Ambohitrimanjaka', 'Ambohitrimanjaka', 1),
+('Ambositra Gare', 'Alakamisy Itenina', 'Alakamisy Itenina', 2),
+('Ambatofinandrahana', 'Alakamisy Itenina', 'Fandriana', 2),
+('Miandrivazo', 'Belo Tsiribihina', 'Malaimbandy', 5),
+('Ambilobe Gare', 'Ambondrona', 'Nosy Be Port', 3),
+('Morondava', 'Belo Tsiribihina', 'Mahabo', 5);
+
+SELECT * FROM wagon;
+
+SELECT * FROM train;
+
+SELECT * FROM trafic;
+
+SELECT * FROM transport;
+
+SELECT * FROM ligne;
+
+SELECT * FROM reseau;
+
+SELECT n_wagon, capacite, gare FROM wagon;
+
+SELECT n_train FROM train;
+
+SELECT n_ligne, jour FROM trafic;
+
+SELECT client, gare_origine, gare_destination FROM transport;
+
+SELECT n_ligne, gare FROM ligne;
+
+SELECT gare_origine, gare_suivante FROM reseau;
+
+ALTER TABLE wagon ADD COLUMN annee_service YEAR NULL;
+ALTER TABLE train ADD COLUMN nb_voitures TINYINT UNSIGNED NULL;
+ALTER TABLE trafic MODIFY COLUMN jour VARCHAR(15) NOT NULL;
+ALTER TABLE transport MODIFY COLUMN type_marchandise VARCHAR(40) NOT NULL;
+ALTER TABLE ligne ADD COLUMN electrifiee TINYINT(1) NOT NULL DEFAULT 0;
+ALTER TABLE reseau MODIFY COLUMN gare_suivante VARCHAR(50) NOT NULL;
+
+DESCRIBE wagon;
+
+DESCRIBE train;
+
+DESCRIBE trafic;
+
+DESCRIBE transport;
+
+DESCRIBE ligne;
+
+DESCRIBE reseau;
