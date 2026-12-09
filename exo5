@@ -1,0 +1,226 @@
+CREATE DATABASE campus_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE campus_db;
+
+CREATE TABLE faculte (
+    nom_fac VARCHAR(50) NOT NULL,
+    localite VARCHAR(50) NOT NULL,
+    recteur VARCHAR(80),
+    CONSTRAINT pk_faculte PRIMARY KEY (nom_fac)
+);
+
+CREATE TABLE etudiant (
+    nom_etud VARCHAR(80) NOT NULL,
+    age_etud TINYINT UNSIGNED NOT NULL,
+    ville VARCHAR(50),
+    CONSTRAINT pk_etudiant PRIMARY KEY (nom_etud)
+);
+
+CREATE TABLE enseignant (
+    nom_ens VARCHAR(80) NOT NULL,
+    age_ens TINYINT UNSIGNED NOT NULL,
+    nom_fac VARCHAR(50) NOT NULL,
+    grade VARCHAR(40) NOT NULL,
+    salaire INT NOT NULL,
+    CONSTRAINT pk_enseignant PRIMARY KEY (nom_ens),
+    CONSTRAINT fk_enseignant_faculte FOREIGN KEY (nom_fac) REFERENCES faculte (nom_fac)
+);
+
+CREATE TABLE affectation (
+    nom_et VARCHAR(80) NOT NULL,
+    groupe VARCHAR(10) NOT NULL,
+    CONSTRAINT pk_affectation PRIMARY KEY (nom_et),
+    CONSTRAINT fk_affectation_etudiant FOREIGN KEY (nom_et) REFERENCES etudiant (nom_etud)
+);
+
+CREATE TABLE emploi_temps (
+    nom_ens VARCHAR(80) NOT NULL,
+    groupe VARCHAR(10) NOT NULL,
+    matiere VARCHAR(50) NOT NULL,
+    salle VARCHAR(10) NOT NULL,
+    jour VARCHAR(10) NOT NULL,
+    heure TIME NOT NULL,
+    activite_pedag VARCHAR(20) NOT NULL,
+    CONSTRAINT pk_emploi_temps PRIMARY KEY (nom_ens),
+    CONSTRAINT fk_emploi_temps_enseignant FOREIGN KEY (nom_ens) REFERENCES enseignant (nom_ens)
+);
+
+DESCRIBE faculte;
+
+DESCRIBE etudiant;
+
+DESCRIBE enseignant;
+
+DESCRIBE affectation;
+
+DESCRIBE emploi_temps;
+
+INSERT INTO faculte (nom_fac, localite, recteur) VALUES
+('Sciences Humaines', 'Mahajanga', 'Pr Andrianjafimanana Iarivo'),
+('Droit Privé', 'Fianarantsoa', 'Pr Randrianampy Lalaina'),
+('Droit Public', 'Antananarivo', 'Pr Rakotondrainibe Yannick'),
+('Économie Rurale', 'Antsirabe', 'Pr Rakotomandimby Lalaina'),
+('Comptabilité et Finance', 'Toliara', 'Pr Ralaivao Yannick'),
+('Génie Informatique', 'Antananarivo', 'Pr Ravoavy Nandrianina'),
+('Génie Logiciel', 'Toamasina', 'Pr Ratsifandrihamanana Tantely'),
+('Génie Électronique', 'Fianarantsoa', 'Pr Razafimbelo Clarisse'),
+('Médecine Vétérinaire', 'Antsirabe', 'Pr Andrianaivo Rado'),
+('Sciences Infirmières', 'Antsirabe', 'Pr Rasamoelina Koloina'),
+('Kinésithérapie', 'Toliara', 'Pr Rakotomavo Valisoa'),
+('Sciences de la Terre', 'Toliara', 'Pr Rasoavololona Aro'),
+('Hydraulique', 'Antsirabe', 'Pr Randrianantenaina Prisca'),
+('Bâtiment et Travaux Publics', 'Toamasina', 'Pr Rabeony Koloina'),
+('Agroalimentaire', 'Toliara', 'Pr Razanamahefa Iarivo'),
+('Marketing et Commerce', 'Mahajanga', 'Pr Rafaralahy Chantal'),
+('Ressources Humaines', 'Antsirabe', 'Pr Rasolonirina Olivia'),
+('Journalisme', 'Toliara', 'Pr Ramanantsoa Willy'),
+('Linguistique', 'Antsirabe', 'Pr Ramiandrasoa Dina'),
+('Anthropologie', 'Antsirabe', 'Pr Raveloson Zoarinivo'),
+('Archéologie', 'Antsirabe', 'Pr Rakotoarivelo Diamondra'),
+('Développement Durable', 'Mahajanga', 'Pr Randriamampionona Anja'),
+('Physique Appliquée', 'Antsirabe', 'Pr Ramaholimihaso Lalaina'),
+('Chimie Industrielle', 'Fianarantsoa', 'Pr Rahaingosoa Valisoa'),
+('Sciences du Sport', 'Toamasina', 'Pr Razafitsiarovana Sahondra');
+
+INSERT INTO etudiant (nom_etud, age_etud, ville) VALUES
+('Rasamoelina Bienvenue', 19, 'Toamasina'),
+('Rakotomandimby Bienvenue', 24, 'Fianarantsoa'),
+('Razanamahefa Valisoa', 25, 'Mahajanga'),
+('Andrianaivo Eric', 21, 'Mahajanga'),
+('Rafaralahy Sahondra', 18, 'Antananarivo'),
+('Rakotoarivelo Manitra', 25, 'Toliara'),
+('Razafimbelo Lalaina', 27, 'Mahajanga'),
+('Rakotondrainibe Sahondra', 26, 'Toamasina'),
+('Ramanantsoa Gina', 26, 'Toamasina'),
+('Razafitsiarovana Eric', 26, 'Antsirabe'),
+('Randrianampy Bienvenue', 25, 'Mahajanga'),
+('Ramaholimihaso Felana', 25, 'Toamasina'),
+('Ralaivao Koloina', 26, 'Toliara'),
+('Ravoavy Diamondra', 18, 'Toliara'),
+('Rasolonirina Anja', 26, 'Antsirabe'),
+('Rakotomavo Prisca', 20, 'Antananarivo'),
+('Raveloson Anja', 24, 'Mahajanga'),
+('Randrianantenaina Bienvenue', 22, 'Mahajanga'),
+('Rahaingosoa Sahondra', 20, 'Toliara'),
+('Randriamampionona Manitra', 22, 'Fianarantsoa'),
+('Andrianjafimanana Prisca', 24, 'Antananarivo'),
+('Ratsifandrihamanana Koloina', 22, 'Toamasina'),
+('Ramiandrasoa Eric', 19, 'Mahajanga'),
+('Rasoavololona Bodo', 20, 'Mahajanga'),
+('Rabeony Bodo', 20, 'Antsirabe');
+
+INSERT INTO enseignant (nom_ens, age_ens, nom_fac, grade, salaire) VALUES
+('Andrianaivo Valisoa', 57, 'Chimie Industrielle', 'Professeur titulaire', 1000000),
+('Rahaingosoa Gina', 55, 'Médecine Vétérinaire', 'Maître de conférences', 1900000),
+('Rasoavololona Willy', 32, 'Archéologie', 'Chargé de cours', 2900000),
+('Ravoavy Manitra', 58, 'Linguistique', 'Chargé de cours', 4050000),
+('Ramiandrasoa Eric', 63, 'Sciences Humaines', 'Professeur titulaire', 3700000),
+('Rabeony Anja', 40, 'Génie Informatique', 'Maître de conférences', 2650000),
+('Andrianjafimanana Manitra', 57, 'Génie Électronique', 'Chargé de cours', 2700000),
+('Razafimbelo Zoarinivo', 44, 'Sciences de la Terre', 'Maître de conférences', 3950000),
+('Rakotomandimby Clarisse', 50, 'Sciences Humaines', 'Assistant', 1600000),
+('Randrianampy Hanta', 30, 'Bâtiment et Travaux Publics', 'Professeur agrégé', 3000000),
+('Rasolonirina Eric', 45, 'Génie Logiciel', 'Assistant', 1650000),
+('Rafaralahy Aro', 47, 'Génie Informatique', 'Maître de conférences', 1500000),
+('Ramanantsoa Felana', 60, 'Développement Durable', 'Chargé de cours', 1400000),
+('Rakotomavo Valisoa', 54, 'Développement Durable', 'Chargé de cours', 2100000),
+('Razanamahefa Bodo', 41, 'Physique Appliquée', 'Assistant', 3250000),
+('Ratsifandrihamanana Olivia', 49, 'Médecine Vétérinaire', 'Professeur titulaire', 3900000),
+('Rakotoarivelo Eric', 38, 'Sciences du Sport', 'Maître de conférences', 3250000),
+('Rasamoelina Rado', 29, 'Journalisme', 'Chargé de cours', 1200000),
+('Randrianantenaina Chantal', 45, 'Médecine Vétérinaire', 'Maître de conférences', 1850000),
+('Raveloson Gina', 43, 'Sciences Humaines', 'Chargé de cours', 3800000),
+('Rakotondrainibe Sahondra', 58, 'Marketing et Commerce', 'Maître de conférences', 1950000),
+('Randriamampionona Jaona', 40, 'Médecine Vétérinaire', 'Maître de conférences', 2800000),
+('Razafitsiarovana Koloina', 30, 'Médecine Vétérinaire', 'Professeur agrégé', 3100000),
+('Ramaholimihaso Olivia', 47, 'Droit Privé', 'Professeur agrégé', 4250000),
+('Ralaivao Dina', 57, 'Sciences Infirmières', 'Professeur agrégé', 3250000);
+
+INSERT INTO affectation (nom_et, groupe) VALUES
+('Rasamoelina Bienvenue', 'G1'),
+('Rakotomandimby Bienvenue', 'G4'),
+('Razanamahefa Valisoa', 'G2'),
+('Andrianaivo Eric', 'G1'),
+('Rafaralahy Sahondra', 'G5'),
+('Rakotoarivelo Manitra', 'G5'),
+('Razafimbelo Lalaina', 'G3'),
+('Rakotondrainibe Sahondra', 'G4'),
+('Ramanantsoa Gina', 'G4'),
+('Razafitsiarovana Eric', 'G5'),
+('Randrianampy Bienvenue', 'G5'),
+('Ramaholimihaso Felana', 'G2'),
+('Ralaivao Koloina', 'G3'),
+('Ravoavy Diamondra', 'G1'),
+('Rasolonirina Anja', 'G1'),
+('Rakotomavo Prisca', 'G1'),
+('Raveloson Anja', 'G5'),
+('Randrianantenaina Bienvenue', 'G3'),
+('Rahaingosoa Sahondra', 'G3'),
+('Randriamampionona Manitra', 'G3'),
+('Andrianjafimanana Prisca', 'G4'),
+('Ratsifandrihamanana Koloina', 'G1'),
+('Ramiandrasoa Eric', 'G1'),
+('Rasoavololona Bodo', 'G4'),
+('Rabeony Bodo', 'G4');
+
+INSERT INTO emploi_temps (nom_ens, groupe, matiere, salle, jour, heure, activite_pedag) VALUES
+('Andrianaivo Valisoa', 'G4', 'Comptabilité analytique', 'S103', 'Lundi', '14:00:00', 'Cours'),
+('Rahaingosoa Gina', 'G4', 'Anglais technique', 'S309', 'Mercredi', '09:00:00', 'Cours'),
+('Rasoavololona Willy', 'G3', 'Anglais technique', 'S208', 'Vendredi', '14:00:00', 'TP'),
+('Ravoavy Manitra', 'G2', 'Algorithmique avancée', 'S109', 'Jeudi', '11:00:00', 'Cours'),
+('Ramiandrasoa Eric', 'G5', 'Anglais technique', 'S408', 'Mardi', '16:00:00', 'Cours'),
+('Rabeony Anja', 'G1', 'Gestion de projet', 'S207', 'Mardi', '07:00:00', 'TD'),
+('Andrianjafimanana Manitra', 'G4', 'Comptabilité analytique', 'S108', 'Vendredi', '11:00:00', 'TP'),
+('Razafimbelo Zoarinivo', 'G1', 'Droit des affaires', 'S405', 'Mardi', '09:00:00', 'TD'),
+('Rakotomandimby Clarisse', 'G3', 'Systèmes d''information', 'S105', 'Lundi', '07:00:00', 'TD'),
+('Randrianampy Hanta', 'G4', 'Réseaux informatiques', 'S406', 'Mercredi', '14:00:00', 'TD'),
+('Rasolonirina Eric', 'G2', 'Analyse numérique', 'S405', 'Vendredi', '11:00:00', 'Cours'),
+('Rafaralahy Aro', 'G1', 'Anglais technique', 'S306', 'Mercredi', '16:00:00', 'Cours'),
+('Ramanantsoa Felana', 'G2', 'Systèmes d''information', 'S409', 'Mardi', '11:00:00', 'Cours'),
+('Rakotomavo Valisoa', 'G3', 'Comptabilité analytique', 'S407', 'Mercredi', '09:00:00', 'TD'),
+('Razanamahefa Bodo', 'G5', 'Sécurité informatique', 'S205', 'Mercredi', '09:00:00', 'TD'),
+('Ratsifandrihamanana Olivia', 'G4', 'Comptabilité analytique', 'S305', 'Vendredi', '11:00:00', 'TD'),
+('Rakotoarivelo Eric', 'G4', 'Bases de données avancées', 'S304', 'Vendredi', '11:00:00', 'Cours'),
+('Rasamoelina Rado', 'G5', 'Mathématiques discrètes', 'S209', 'Lundi', '16:00:00', 'TD'),
+('Randrianantenaina Chantal', 'G4', 'Comptabilité analytique', 'S106', 'Vendredi', '14:00:00', 'TD'),
+('Raveloson Gina', 'G5', 'Comptabilité analytique', 'S406', 'Mercredi', '07:00:00', 'Cours'),
+('Rakotondrainibe Sahondra', 'G4', 'Gestion de projet', 'S204', 'Vendredi', '16:00:00', 'TP'),
+('Randriamampionona Jaona', 'G2', 'Sécurité informatique', 'S308', 'Lundi', '11:00:00', 'TD'),
+('Razafitsiarovana Koloina', 'G5', 'Algorithmique avancée', 'S306', 'Mardi', '11:00:00', 'TP'),
+('Ramaholimihaso Olivia', 'G2', 'Analyse numérique', 'S106', 'Mardi', '09:00:00', 'TP'),
+('Ralaivao Dina', 'G5', 'Anglais technique', 'S409', 'Mercredi', '07:00:00', 'Cours');
+
+SELECT * FROM faculte;
+
+SELECT * FROM etudiant;
+
+SELECT * FROM enseignant;
+
+SELECT * FROM affectation;
+
+SELECT * FROM emploi_temps;
+
+SELECT nom_fac, recteur FROM faculte;
+
+SELECT nom_etud, ville FROM etudiant;
+
+SELECT nom_ens, nom_fac FROM enseignant;
+
+SELECT groupe FROM affectation;
+
+SELECT matiere, salle, activite_pedag FROM emploi_temps;
+
+ALTER TABLE faculte MODIFY COLUMN recteur VARCHAR(100) NOT NULL;
+ALTER TABLE etudiant MODIFY COLUMN ville VARCHAR(80) NOT NULL;
+ALTER TABLE enseignant ADD COLUMN telephone VARCHAR(15) NULL;
+ALTER TABLE affectation MODIFY COLUMN groupe VARCHAR(15) NOT NULL;
+ALTER TABLE emploi_temps ADD COLUMN semestre CHAR(2) NOT NULL DEFAULT 'S1';
+
+DESCRIBE faculte;
+
+DESCRIBE etudiant;
+
+DESCRIBE enseignant;
+
+DESCRIBE affectation;
+
+DESCRIBE emploi_temps;
