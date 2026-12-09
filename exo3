@@ -1,0 +1,136 @@
+DROP DATABASE IF EXISTS cave_boissons_db;
+CREATE DATABASE cave_boissons_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE cave_boissons_db;
+
+CREATE TABLE boisson (
+    n_bois INT NOT NULL,
+    origine VARCHAR(50) NOT NULL,
+    date_fab DATE NOT NULL,
+    concentration DECIMAL(4,1) NOT NULL,
+    CONSTRAINT pk_boisson PRIMARY KEY (n_bois)
+);
+
+CREATE TABLE buveur (
+    n_buv INT NOT NULL,
+    nom VARCHAR(80) NOT NULL,
+    adresse VARCHAR(120),
+    CONSTRAINT pk_buveur PRIMARY KEY (n_buv)
+);
+
+CREATE TABLE bus (
+    n_buv INT NOT NULL,
+    n_bois INT NOT NULL,
+    quantite DECIMAL(5,2) NOT NULL,
+    CONSTRAINT pk_bus PRIMARY KEY (n_buv),
+    CONSTRAINT fk_bus_buveur FOREIGN KEY (n_buv) REFERENCES buveur (n_buv),
+    CONSTRAINT fk_bus_boisson FOREIGN KEY (n_bois) REFERENCES boisson (n_bois)
+);
+
+DESCRIBE boisson;
+
+DESCRIBE buveur;
+
+DESCRIBE bus;
+
+INSERT INTO boisson (n_bois, origine, date_fab, concentration) VALUES
+(1, 'Allemagne', '2024-04-21', 0.0),
+(2, 'Belgique', '2025-12-12', 5.0),
+(3, 'Ihosy', '2025-08-31', 0.0),
+(4, 'Ambatolampy', '2025-07-14', 14.0),
+(5, 'Comores', '2025-03-22', 5.0),
+(6, 'Vohémar', '2025-07-15', 20.0),
+(7, 'Ihosy', '2024-09-14', 0.0),
+(8, 'Comores', '2024-07-12', 4.5),
+(9, 'Ambatolampy', '2024-06-20', 5.0),
+(10, 'Belo sur Tsiribihina', '2025-06-14', 20.0),
+(11, 'Sainte-Marie', '2026-02-19', 7.0),
+(12, 'Maintirano', '2025-02-13', 2.5),
+(13, 'Allemagne', '2025-12-19', 2.5),
+(14, 'Allemagne', '2024-09-19', 12.0),
+(15, 'Allemagne', '2024-07-10', 0.0),
+(16, 'Belgique', '2026-05-17', 45.0),
+(17, 'Allemagne', '2024-03-08', 5.0),
+(18, 'Allemagne', '2024-10-27', 20.0),
+(19, 'Belo sur Tsiribihina', '2024-04-10', 40.0),
+(20, 'Comores', '2026-03-14', 20.0),
+(21, 'Maintirano', '2025-12-28', 40.0),
+(22, 'Sainte-Marie', '2025-01-21', 14.0),
+(23, 'Ihosy', '2024-02-09', 40.0),
+(24, 'Ambatolampy', '2025-02-02', 45.0),
+(25, 'Chine', '2024-04-04', 12.0);
+
+INSERT INTO buveur (n_buv, nom, adresse) VALUES
+(1, 'Ravoavy Yannick', 'Lot 18 Mandrosoa, Fianarantsoa'),
+(2, 'Ralaivao Iarivo', 'Lot 64 Marovato, Fianarantsoa'),
+(3, 'Rakotoarivelo Koloina', 'Lot 74 Mandrosoa, Fianarantsoa'),
+(4, 'Ramanantsoa Dina', 'Lot 14 Ankofafa, Fianarantsoa'),
+(5, 'Randrianantenaina Hanta', 'Lot 63 Ankofafa, Fianarantsoa'),
+(6, 'Rasamoelina Gina', 'Lot 150 Andohatapenaka, Fianarantsoa'),
+(7, 'Randrianampy Iarivo', 'Lot 81 Ambanidia, Fianarantsoa'),
+(8, 'Razafitsiarovana Ulrich', 'Lot 119 Tsarasaotra, Fianarantsoa'),
+(9, 'Rahaingosoa Olivia', 'Lot 54 Sabotsy, Fianarantsoa'),
+(10, 'Andrianjafimanana Diamondra', 'Lot 95 Fenomanana, Fianarantsoa'),
+(11, 'Rakotomavo Ulrich', 'Lot 31 Mandrosoa, Fianarantsoa'),
+(12, 'Andrianaivo Koloina', 'Lot 112 Antaninarenina, Fianarantsoa'),
+(13, 'Ramaholimihaso Aro', 'Lot 92 Andohatapenaka, Fianarantsoa'),
+(14, 'Ratsifandrihamanana Felana', 'Lot 4 Ambanidia, Fianarantsoa'),
+(15, 'Rasolonirina Koloina', 'Lot 70 Fenomanana, Fianarantsoa'),
+(16, 'Rabeony Rado', 'Lot 135 Marovato, Fianarantsoa'),
+(17, 'Randriamampionona Olivia', 'Lot 93 Tsarasaotra, Fianarantsoa'),
+(18, 'Razanamahefa Tantely', 'Lot 74 Ambanidia, Fianarantsoa'),
+(19, 'Rakotondrainibe Lalaina', 'Lot 36 Ambodirano, Fianarantsoa'),
+(20, 'Rakotomandimby Aro', 'Lot 138 Marovato, Fianarantsoa'),
+(21, 'Ramiandrasoa Tantely', 'Lot 64 Anosibe, Fianarantsoa'),
+(22, 'Raveloson Koloina', 'Lot 80 Mandrosoa, Fianarantsoa'),
+(23, 'Rasoavololona Rado', 'Lot 51 Mandrosoa, Fianarantsoa'),
+(24, 'Razafimbelo Tantely', 'Lot 89 Marovato, Fianarantsoa'),
+(25, 'Rafaralahy Chantal', 'Lot 87 Fenomanana, Fianarantsoa');
+
+INSERT INTO bus (n_buv, n_bois, quantite) VALUES
+(1, 24, 2.8),
+(2, 15, 0.98),
+(3, 15, 5.45),
+(4, 23, 0.85),
+(5, 12, 2.22),
+(6, 19, 3.55),
+(7, 15, 1.84),
+(8, 9, 3.19),
+(9, 15, 5.54),
+(10, 15, 0.33),
+(11, 2, 5.53),
+(12, 12, 1.5),
+(13, 19, 2.02),
+(14, 24, 5.65),
+(15, 11, 5.07),
+(16, 1, 5.12),
+(17, 24, 3.15),
+(18, 1, 1.23),
+(19, 13, 2.38),
+(20, 19, 2.84),
+(21, 24, 0.33),
+(22, 6, 0.38),
+(23, 16, 4.71),
+(24, 13, 4.35),
+(25, 25, 3.88);
+
+SELECT * FROM boisson;
+
+SELECT * FROM buveur;
+
+SELECT * FROM bus;
+
+SELECT n_bois, date_fab FROM boisson;
+
+SELECT nom, adresse FROM buveur;
+
+SELECT n_buv, quantite FROM bus;
+
+ALTER TABLE boisson MODIFY COLUMN origine VARCHAR(80) NOT NULL;
+ALTER TABLE buveur ADD COLUMN telephone VARCHAR(15) NULL;
+ALTER TABLE bus ADD COLUMN date_conso DATE NULL;
+
+DESCRIBE boisson;
+
+DESCRIBE buveur;
+
+DESCRIBE bus;
