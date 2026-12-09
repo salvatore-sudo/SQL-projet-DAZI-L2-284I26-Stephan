@@ -1,0 +1,184 @@
+DROP DATABASE IF EXISTS hopital_db;
+CREATE DATABASE hopital_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE hopital_db;
+
+CREATE TABLE malade (
+    code_mal INT NOT NULL,
+    nom VARCHAR(50) NOT NULL,
+    prenom VARCHAR(50) NOT NULL,
+    adresse VARCHAR(100),
+    tel VARCHAR(15),
+    CONSTRAINT pk_malade PRIMARY KEY (code_mal)
+);
+
+CREATE TABLE chirurg (
+    code_ch INT NOT NULL,
+    nom VARCHAR(50) NOT NULL,
+    specialite VARCHAR(50),
+    CONSTRAINT pk_chirurg PRIMARY KEY (code_ch)
+);
+
+CREATE TABLE occupe (
+    code_mal INT NOT NULL,
+    date_deb DATE NOT NULL,
+    date_fin DATE,
+    num_lit INT NOT NULL,
+    CONSTRAINT pk_occupe PRIMARY KEY (code_mal),
+    CONSTRAINT fk_occupe_malade FOREIGN KEY (code_mal) REFERENCES malade (code_mal)
+);
+
+CREATE TABLE opere (
+    code_ch INT NOT NULL,
+    code_mal INT NOT NULL,
+    date_op DATE NOT NULL,
+    nature VARCHAR(60) NOT NULL,
+    heure TIME,
+    CONSTRAINT pk_opere PRIMARY KEY (code_mal),
+    CONSTRAINT fk_opere_chirurg FOREIGN KEY (code_ch) REFERENCES chirurg (code_ch),
+    CONSTRAINT fk_opere_malade FOREIGN KEY (code_mal) REFERENCES malade (code_mal)
+);
+
+DESCRIBE malade;
+
+DESCRIBE chirurg;
+
+DESCRIBE occupe;
+
+DESCRIBE opere;
+
+INSERT INTO malade (code_mal, nom, prenom, adresse, tel) VALUES
+(1, 'Rasoavololona', 'Olivia', 'Lot 102 Ambohimandroso', '032 60 588 95'),
+(2, 'Rasamoelina', 'Aro', 'Lot 61 Ambanidia', '032 26 760 41'),
+(3, 'Razafitsiarovana', 'Felana', 'Lot 15 Ankofafa', '032 77 848 42'),
+(4, 'Ramanantsoa', 'Prisca', 'Lot 49 Andohatapenaka', '032 39 441 94'),
+(5, 'Andrianaivo', 'Felana', 'Lot 69 Andohatapenaka', '038 15 463 21'),
+(6, 'Ratsifandrihamanana', 'Koloina', 'Lot 129 Fenomanana', '032 25 362 45'),
+(7, 'Rahaingosoa', 'Lalaina', 'Lot 56 Anosibe', '032 48 723 69'),
+(8, 'Randrianantenaina', 'Diamondra', 'Lot 15 Ambalamanasy', '038 47 902 25'),
+(9, 'Rakotondrainibe', 'Gina', 'Lot 34 Fenomanana', '038 45 855 51'),
+(10, 'Razanamahefa', 'Koloina', 'Lot 141 Fenomanana', '034 19 268 93'),
+(11, 'Randriamampionona', 'Sahondra', 'Lot 10 Mandrosoa', '038 14 513 41'),
+(12, 'Ravoavy', 'Eric', 'Lot 45 Mandrosoa', '038 53 313 98'),
+(13, 'Rakotomandimby', 'Felana', 'Lot 71 Ambohimandroso', '032 34 892 70'),
+(14, 'Rafaralahy', 'Bienvenue', 'Lot 33 Sabotsy', '033 25 984 75'),
+(15, 'Rakotoarivelo', 'Willy', 'Lot 76 Tsarasaotra', '032 61 388 43'),
+(16, 'Rabeony', 'Koloina', 'Lot 24 Ambalamanasy', '038 14 684 87'),
+(17, 'Raveloson', 'Lalaina', 'Lot 97 Antaninarenina', '038 64 219 84'),
+(18, 'Ramiandrasoa', 'Bodo', 'Lot 146 Sabotsy', '032 99 168 50'),
+(19, 'Rasolonirina', 'Diamondra', 'Lot 26 Tsarasaotra', '038 21 226 64'),
+(20, 'Andrianjafimanana', 'Zoarinivo', 'Lot 104 Sabotsy', '034 76 221 59'),
+(21, 'Ramaholimihaso', 'Nandrianina', 'Lot 38 Ampitatafika', '034 48 199 61'),
+(22, 'Ralaivao', 'Felana', 'Lot 106 Mandrosoa', '034 26 607 37'),
+(23, 'Randrianampy', 'Bienvenue', 'Lot 14 Anosibe', '032 54 549 36'),
+(24, 'Rakotomavo', 'Olivia', 'Lot 136 Sabotsy', '032 81 337 85'),
+(25, 'Razafimbelo', 'Lalaina', 'Lot 5 Anosibe', '038 91 423 44');
+
+INSERT INTO chirurg (code_ch, nom, specialite) VALUES
+(1, 'Randrianantenaina', 'Gynécologie-obstétrique'),
+(2, 'Raveloson', 'Chirurgie digestive'),
+(3, 'Ramiandrasoa', 'Cardiologie interventionnelle'),
+(4, 'Ratsifandrihamanana', 'Chirurgie vasculaire'),
+(5, 'Rahaingosoa', 'Chirurgie thoracique'),
+(6, 'Andrianjafimanana', 'Ophtalmologie'),
+(7, 'Rabeony', 'Chirurgie infantile'),
+(8, 'Ramaholimihaso', 'Orthopédie-traumatologie'),
+(9, 'Ralaivao', 'Orthopédie-traumatologie'),
+(10, 'Razafitsiarovana', 'Neurochirurgie'),
+(11, 'Ravoavy', 'Chirurgie vasculaire'),
+(12, 'Rakotomavo', 'Ophtalmologie'),
+(13, 'Rakotoarivelo', 'Chirurgie digestive'),
+(14, 'Randriamampionona', 'Chirurgie réparatrice'),
+(15, 'Ramanantsoa', 'Orthopédie-traumatologie'),
+(16, 'Razafimbelo', 'Chirurgie endocrinienne'),
+(17, 'Rasamoelina', 'Cardiologie interventionnelle'),
+(18, 'Randrianampy', 'Chirurgie infantile'),
+(19, 'Andrianaivo', 'Chirurgie vasculaire'),
+(20, 'Rasoavololona', 'Cardiologie interventionnelle'),
+(21, 'Rakotomandimby', 'Chirurgie réparatrice'),
+(22, 'Razanamahefa', 'Ophtalmologie'),
+(23, 'Rakotondrainibe', 'Urologie'),
+(24, 'Rafaralahy', 'Chirurgie endocrinienne'),
+(25, 'Rasolonirina', 'Chirurgie thoracique');
+
+INSERT INTO occupe (code_mal, date_deb, date_fin, num_lit) VALUES
+(1, '2026-02-14', '2026-02-25', 15),
+(2, '2026-10-28', '2026-11-09', 31),
+(3, '2026-03-15', '2026-03-18', 21),
+(4, '2026-07-21', '2026-07-31', 22),
+(5, '2026-07-21', '2026-07-31', 17),
+(6, '2026-09-30', '2026-10-06', 26),
+(7, '2026-10-24', '2026-11-05', 35),
+(8, '2026-09-02', '2026-09-07', 35),
+(9, '2026-10-26', '2026-10-30', 12),
+(10, '2026-03-05', '2026-03-11', 9),
+(11, '2026-10-09', '2026-10-13', 28),
+(12, '2026-09-28', '2026-10-03', 17),
+(13, '2026-05-16', '2026-05-27', 19),
+(14, '2026-02-20', '2026-03-06', 38),
+(15, '2026-03-17', '2026-03-24', 35),
+(16, '2026-09-07', '2026-09-11', 23),
+(17, '2026-08-10', '2026-08-20', 29),
+(18, '2026-03-24', '2026-03-31', 28),
+(19, '2026-09-10', '2026-09-19', 18),
+(20, '2026-08-05', '2026-08-08', 20),
+(21, '2026-11-17', '2026-11-26', 35),
+(22, '2026-04-08', '2026-04-19', 39),
+(23, '2026-07-25', '2026-08-06', 33),
+(24, '2026-08-13', '2026-08-23', 27),
+(25, '2026-04-21', '2026-05-01', 33);
+
+INSERT INTO opere (code_ch, code_mal, date_op, nature, heure) VALUES
+(16, 1, '2026-02-15', 'Ablation de l''appendice', '14:15:00'),
+(24, 2, '2026-10-30', 'Incision d''abcès', '08:30:00'),
+(6, 3, '2026-03-17', 'Ablation des végétations', '14:15:00'),
+(3, 4, '2026-07-21', 'Greffe de peau', '11:00:00'),
+(7, 5, '2026-07-21', 'Incision d''abcès', '15:15:00'),
+(2, 6, '2026-10-02', 'Kystectomie ovarienne', '09:45:00'),
+(4, 7, '2026-10-26', 'Fracture du poignet', '13:45:00'),
+(25, 8, '2026-09-02', 'Thyroïdectomie', '09:30:00'),
+(2, 9, '2026-10-27', 'Résection de la prostate', '10:45:00'),
+(25, 10, '2026-03-05', 'Résection de la prostate', '13:30:00'),
+(23, 11, '2026-10-10', 'Incision d''abcès', '11:30:00'),
+(22, 12, '2026-09-29', 'Cholécystectomie', '16:15:00'),
+(17, 13, '2026-05-18', 'Ablation de l''appendice', '15:00:00'),
+(7, 14, '2026-02-22', 'Cholécystectomie', '09:15:00'),
+(12, 15, '2026-03-19', 'Fracture de la cheville', '08:45:00'),
+(17, 16, '2026-09-07', 'Greffe de peau', '14:00:00'),
+(13, 17, '2026-08-11', 'Pontage coronarien', '14:00:00'),
+(20, 18, '2026-03-24', 'Césarienne', '13:15:00'),
+(19, 19, '2026-09-10', 'Kystectomie ovarienne', '09:45:00'),
+(22, 20, '2026-08-07', 'Thyroïdectomie', '07:15:00'),
+(16, 21, '2026-11-17', 'Pontage coronarien', '10:30:00'),
+(13, 22, '2026-04-09', 'Césarienne', '13:15:00'),
+(16, 23, '2026-07-25', 'Résection de la prostate', '12:00:00'),
+(6, 24, '2026-08-13', 'Ablation des végétations', '11:45:00'),
+(2, 25, '2026-04-22', 'Ablation de l''appendice', '16:30:00');
+
+SELECT * FROM malade;
+
+SELECT * FROM chirurg;
+
+SELECT * FROM occupe;
+
+SELECT * FROM opere;
+
+SELECT nom, adresse, tel FROM malade;
+
+SELECT code_ch, nom FROM chirurg;
+
+SELECT date_deb, date_fin FROM occupe;
+
+SELECT code_ch, date_op FROM opere;
+
+ALTER TABLE malade ADD COLUMN sexe CHAR(1) NULL AFTER prenom;
+ALTER TABLE chirurg ADD COLUMN telephone VARCHAR(15) NULL;
+ALTER TABLE occupe MODIFY COLUMN num_lit SMALLINT NOT NULL;
+ALTER TABLE opere MODIFY COLUMN nature VARCHAR(100) NOT NULL;
+
+DESCRIBE malade;
+
+DESCRIBE chirurg;
+
+DESCRIBE occupe;
+
+DESCRIBE opere;
